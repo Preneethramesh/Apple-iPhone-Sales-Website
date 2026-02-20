@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-cards {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #e9f4f5;
+            padding: 20px;
+            border-radius: 8px;
+            width: 30%;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 24px;
+            color: #333;
+        }
+
+        /* Add styling for tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        .table-container {
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Admin Dashboard</h1>
+        <div class="dashboard-cards">
+            <div class="card">
+                <h2>Total Orders</h2>
+                <p id="total-orders">Loading...</p>
+            </div>
+            <div class="card">
+                <h2>Total Requests</h2>
+                <p id="total-requests">Loading...</p>
+            </div>
+            <div class="card">
+                <h2>Total Images</h2>
+                <p id="total-images">Loading...</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2>Orders</h2>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Mobile Number</th>
+                        <th>Product Name</th>
+                        <th>Model</th>
+                        <th>Price</th>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Orders will be dynamically inserted here -->
+                </tbody>
+            </table>
+
+            <h2>Requests</h2>
+            <table id="requests-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Address</th>
+                        <th>Service</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Requests will be dynamically inserted here -->
+                </tbody>
+            </table>
+
+            <h2>Images</h2>
+            <table id="images-table">
+                <thead>
+                    <tr>
+                        <th>Image Name</th>
+                        <th>Model</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Images will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Fetch orders, requests, and images data from the backend
+        async function fetchDashboardData() {
+            try {
+                const ordersResponse = await fetch('/api/orders');
+                const ordersData = await ordersResponse.json();
+                document.getElementById('total-orders').textContent = ordersData.length;
+
+                const requestsResponse = await fetch('/api/requests');
+                const requestsData = await requestsResponse.json();
+                document.getElementById('total-requests').textContent = requestsData.length;
+
+                const imagesResponse = await fetch('/images');
+                const imagesData = await imagesResponse.json();
+                document.getElementById('total-images').textContent = imagesData.length;
+
+                // Insert data into tables
+                insertTableData('orders-table', ordersData, ['customerName', 'mobileNumber', 'name', 'model', 'price']);
+                insertTableData('requests-table', requestsData, ['name', 'mobile', 'address', 'service']);
+                insertTableData('images-table', imagesData, ['name', 'model', 'price', 'image_path']);
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+            }
+        }
+
+        // Insert data into table
+        function insertTableData(tableId, data, columns) {
+            const tableBody = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = ''; // Clear the table before inserting new rows
+
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                columns.forEach(col => {
+                    const cell = document.createElement('td');
+                    cell.textContent = item[col] || 'N/A'; // If column is not available, show N/A
+                    row.appendChild(cell);
+                });
+                tableBody.appendChild(row);
+            });
+        }
+
+        fetchDashboardData();
+    </script>
+</body>
+</html>

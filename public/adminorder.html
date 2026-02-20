@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .order-container {
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+        .order-container input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .order-container button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Order Confirmation</h1>
+    <div class="order-container">
+        <input type="text" id="customerName" placeholder="Enter your name" required>
+        <input type="text" id="mobileNumber" placeholder="Enter your mobile number" required>
+        <h2 id="name"></h2>
+        <p><strong>Model:</strong> <span id="model"></span></p>
+        <p><strong>Price:</strong> $<span id="price"></span></p>
+        <button onclick="placeOrder()">Confirm Order</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("name").textContent = params.get("name");
+        document.getElementById("model").textContent = params.get("model");
+        document.getElementById("price").textContent = params.get("price");
+
+        function placeOrder() {
+            const customerName = document.getElementById("customerName").value;
+            const mobileNumber = document.getElementById("mobileNumber").value;
+
+            if (!customerName || !mobileNumber) {
+                alert("Please enter your name and mobile number.");
+                return;
+            }
+
+            fetch('/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    customerName: customerName,
+                    mobileNumber: mobileNumber,
+                    name: params.get("name"),
+                    model: params.get("model"),
+                    price: params.get("price")
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                window.location.href = "admin.html";
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+
+</body>
+</html>

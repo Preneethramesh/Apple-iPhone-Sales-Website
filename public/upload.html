@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Mobile Image</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        form {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+            width: 400px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        input, button {
+            margin-bottom: 15px;
+            padding: 8px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Mobile Image</h1>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Mobile Brand Name" required><br>
+        <input type="text" name="model" placeholder="Mobile Model" required><br>
+        <input type="number" name="price" placeholder="Mobile Price" required><br>
+        <input type="file" name="image" accept="image/*" required><br><br>
+        <button type="submit">Upload</button>
+    </form>
+</body>
+</html>

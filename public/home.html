@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple eCommerce</title>
+    <link rel="shortcut icon" href="images/icons/home-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .navbar-link {
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            padding: 5px 10px;
+        }
+
+        .navbar-link:hover {
+            color: blue;
+        }
+
+        /* Cube Wrapper */
+        .cube-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .cube {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 10s infinite linear;
+        }
+
+        .front-side, .back-side {
+            width: 200px;
+            height: 200px;
+            position: absolute;
+            backface-visibility: hidden;
+        }
+
+        .front-side img {
+            width: 100%;
+        }
+
+        .back-side {
+            background: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .controls a {
+            text-decoration: none;
+            color: black;
+            font-size: 24px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .controls a:hover {
+            background-color: #ddd;
+        }
+
+        /* Section 1 Banner */
+        .section-1-banner {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .section-1-banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-1-banner p {
+            font-size: 18px;
+            color: gray;
+        }
+
+        .section-1-banner button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .section-1-banner button:hover {
+            background-color: darkgreen;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .image-card {
+            width: 250px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .info h3 {
+            margin: 10px 0;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .buy-btn:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+    <class="container">
+        <!-- Section 1 -->
+        <section class="section-1" id="section-1">
+          <!-- Logo -->
+          <a href="#" class="logo">
+            <i class="fab fa-apple"></i>
+          </a>
+          <!-- End of Logo -->
+  
+          <!-- Navbar -->
+          <nav class="navbar">
+            <a href="pro.html" class="navbar-link">iPhone 12</a>
+            
+            <a href="spare.html" class="navbar-link">Spare</a>
+            <a href="contact.html" class="navbar-link">Order</a>
+            <a href="service.html" class="navbar-link">Service</a>
+            <a href="gallery.html" class="navbar-link">Gallery</a>
+            <a href="index.html" class="navbar-link">Logout</a>
+        </nav>
+          <!-- End of Navbar -->
+  
+          <!-- Cube -->
+          <div class="cube-wrapper">
+            <div class="cube">
+              <div class="front-side">
+                <img src="images/iphone.png" alt="iPhone" />
+              </div>
+              <div class="back-side center">
+                <i class="fab fa-apple"></i>
+              </div>
+            </div>
+  
+            <!-- Controls -->
+            <div class="controls">
+              <a href="#" class="top-x-control">
+                <i class="fas fa-arrow-up"></i>
+              </a>
+              <a href="#" class="bottom-x-control">
+                <i class="fas fa-arrow-down"></i>
+              </a>
+              <a href="#" class="left-y-control">
+                <i class="fas fa-arrow-left"></i>
+              </a>
+              <a href="#" class="right-y-control">
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="#" class="top-z-control">
+                <i class="fas fa-arrow-down"></i>
+              </a>
+              <a href="#" class="bottom-z-control">
+                <i class="fas fa-arrow-up"></i>
+              </a>
+            </div>
+            <!-- End of Controls -->
+          </div>
+          <!-- End of Cube -->
+  
+          <!-- Banner -->
+          <div class="section-1-banner center">
+            <h1>&#8592; Best Gift</h1>
+            <p>"Creativity is just connecting things."</p>
+           
+            <a href="pro.html">
+              <button type="button">Buy Now</button>
+          </a>
+          
+          </div>
+          <!-- End of Banner -->
+  
+          <!-- Slideshow -->
+          <div class="slideshow"></div>
+          <!-- End of Slideshow -->
+        </section>
+        <!-- End of Section 1 -->
+  
+        <!-- Section 2 -->
+       
+          <!-- End of section 2 Images  -->
+  
+          <!-- Section 2 Buttons -->
+          <div class="iphone-btns">
+            <a href="#" class="iphone-btn center">
+              <span>Learn More</span>
+            </a>
+            <a href="#" class="iphone-btn center">
+              <span>Shop</span>
+            </a>
+          </div>
+          <!-- End of Section 2 Buttons -->
+        </section>
+        <!-- End of Section 2 -->
+  
+        
+  
+        
+            <!-- End of Watch Bands -->
+  
+          <!-- End of Section 4 Watches -->
+  
+         
+          <!-- End of Watch Controls -->
+  
+        <!-- End of Section 4 -->
+  
+        <!-- Section 5 -->
+       
+            <!-- Section 5 Heading -->
+            
+        <!-- Section 6 -->
+       
+          
+        </section>
+        <!-- End of Section 6 -->
+      </div>
+      <script src="script.js"></script>
+   
+          <!-- Image Gallery -->
+        <h1 style="text-align: center;">IPHONE PRODUCTS</h1>
+        <div class="gallery" id="gallery"></div>
+
+        <!-- JavaScript -->
+        <script>
+            async function loadImages() {
+                try {
+                    const response = await fetch('/images');
+                    const images = await response.json();
+                    const gallery = document.getElementById('gallery');
+                    gallery.innerHTML = '';
+
+                    images.forEach(image => {
+                        const card = document.createElement('div');
+                        card.className = 'image-card';
+                        card.innerHTML = `
+                            <img src="${image.image_path}" alt="${image.name}">
+                            <div class="info">
+                                <h3>${image.name}</h3>
+                                <p>Model: ${image.model}</p>
+                                <p>Price: $${image.price}</p>
+                                <a href="order.html?name=${encodeURIComponent(image.name)}&model=${encodeURIComponent(image.model)}&price=${image.price}" class="buy-btn">Buy Now</a>
+                            </div>
+                        `;
+                        gallery.appendChild(card);
+                    });
+                } catch (error) {
+                    console.error("Error loading images:", error);
+                }
+            }
+
+            loadImages();
+        </script>
+    </div>
+</body>

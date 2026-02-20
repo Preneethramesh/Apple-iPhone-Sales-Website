@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Simple Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 40px;
+        }
+        nav ul li a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #28a745;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        #product-details {
+            margin-top: 40px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        #product-details h2 {
+            color: #28a745;
+        }
+
+        .product-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-size: 18px;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .total-price {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        #customer-details {
+            margin-top: 30px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        #customer-details p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="pro.html">IPhone</a></li>
+                <li><a href="spare.html">Spare</a></li>
+                <li><a href="contact.html">Order</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Checkout</h1>
+
+        <div id="product-details">
+            <!-- Product details will appear here -->
+        </div>
+
+        <div class="total-price">
+            <p>Total: $<span id="total-price">0.00</span></p>
+        </div>
+
+        <div id="customer-details">
+            <h2>Enter Customer Details</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" class="input-field" placeholder="Enter your name">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" class="input-field" placeholder="Enter your email">
+
+            <button class="btn" onclick="completeOrder()">Complete Order</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Simple Cart. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function getQueryParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function displayProductDetails() {
+            const products = getQueryParameter('products').split(',');
+            const prices = getQueryParameter('prices').split(',');
+            const total = getQueryParameter('total');
+
+            const productDetailsContainer = document.getElementById('product-details');
+            let productDetailsHTML = `<h2>Products:</h2>`;
+
+            products.forEach((product, index) => {
+                productDetailsHTML += `
+                    <div class="product-item">
+                        ${product} - $${prices[index]}
+                    </div>
+                `;
+            });
+
+            productDetailsHTML += `
+                <div class="total-price">
+                    <p><strong>Total: $${total}</strong></p>
+                </div>
+            `;
+
+            productDetailsContainer.innerHTML = productDetailsHTML;
+            document.getElementById('total-price').textContent = total;
+        }
+
+        function completeOrder() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const products = getQueryParameter('products'); // Get products from query parameter
+            const totalPrice = getQueryParameter('total'); // Get total price from query parameter
+
+            if (!name || !email) {
+                alert('Please fill out all fields.');
+                return;
+            }
+
+            const orderData = {
+                name: name,
+                email: email,
+                products: products,
+                total_price: totalPrice
+            };
+
+            // Display customer details on the page
+            const customerDetailsContainer = document.getElementById('customer-details');
+            customerDetailsContainer.innerHTML = `
+                <h2>Customer Details:</h2>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Products:</strong> ${products}</p>
+                <p><strong>Total Price:</strong> $${totalPrice}</p>
+            `;
+
+            // Send the data to the backend using fetch
+            fetch('http://localhost:3000/complete-order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                if (data.orderId) {
+                    window.location.href = 'home.html'; // Redirect to a thank you page
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error completing your order.');
+            });
+        }
+
+        displayProductDetails();
+    </script>
+</body>
+</html>

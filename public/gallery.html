@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .image-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            width: 200px;
+            text-align: center;
+        }
+        .image-card img {
+            width: 100%;
+            height: auto;
+        }
+        .buy-btn {
+            display: block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Image Gallery</h1>
+    <div class="gallery" id="gallery"></div>
+
+    <script>
+        async function loadImages() {
+            const response = await fetch('/images');
+            const images = await response.json();
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            images.forEach(image => {
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                card.innerHTML = `
+                    <img src="${image.image_path}" alt="${image.name}">
+                    <div class="info">
+                        <h3>${image.name}</h3>
+                        <p>Model: ${image.model}</p>
+                        <p>Price: $${image.price}</p>
+                        <a href="order.html?name=${encodeURIComponent(image.name)}&model=${encodeURIComponent(image.model)}&price=${image.price}" class="buy-btn">Buy Now</a>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        loadImages();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0 20px;
+            transition: color 0.3s, text-decoration 0.3s;
+        }
+        nav a:hover {
+            color: #28a745;
+            text-decoration: underline;
+        }
+
+        .container {
+            margin: 40px auto;
+            text-align: center;
+            max-width: 600px;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn[type="submit"] {
+            background-color: #28a745;
+        }
+        .btn[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        .btn[type="button"] {
+            background-color: #6c757d;
+        }
+        .btn[type="button"]:hover {
+            background-color: #5a6268;
+        }
+
+        .order-confirmation {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="proadmin.html" class="navbar-link">iPhone 12</a>
+                <a href="dashboard.html" class="navbar-link">Display</a>
+                <a href="upload.html" class="navbar-link">Upload</a>
+                <a href="sapreadmin.html" class="navbar-link">Spare</a>
+                <a href="admincontact.html" class="navbar-link">Order</a>
+                <a href="adminservice.html" class="navbar-link">Service</a>
+                <a href="admingal.html" class="navbar-link">Gallery</a>
+                <a href="admin.html" class="navbar-link">Home</a>
+        </nav>
+    </header>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="service-list">
+            <div class="service">
+                <h3>Screen Replacement</h3>
+                <p>High-quality screen replacement for all models.</p>
+            </div>
+            <div class="service">
+                <h3>Battery Replacement</h3>
+                <p>Replace your old battery with a new one.</p>
+            </div>
+            <div class="service">
+                <h3>Software Issues</h3>
+                <p>Fix software glitches, updates, and more.</p>
+            </div>
+            <div class="service">
+                <h3>Water Damage Repair</h3>
+                <p>Recover your phone from water damage.</p>
+            </div>
+            <div class="service">
+                <h3>Camera Repair</h3>
+                <p>Fix blurry, broken, or malfunctioning cameras.</p>
+            </div>
+            <div class="service">
+                <h3>Charging Port Repair</h3>
+                <p>Fix charging issues and port replacements.</p>
+            </div>
+        </div>
+    </section>
+    
+    <style>
+        #services {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #ffffff;
+        }
+    
+        #services h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+    
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+    
+        .service {
+            background: #f1f1f1;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+    
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+    
+        .service h3 {
+            font-size: 22px;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+    
+        .service p {
+            font-size: 16px;
+            color: #555;
+        }
+    </style>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        width: 400px;
+        margin: 40px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background-color: #28a745;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    button:hover {
+        background-color: #218838;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Service Request Form</h1>
+    <form id="serviceForm" action="http://localhost:3000/submit" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="text" id="mobile" name="mobile" required>
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" required></textarea>
+
+        <label for="service">Select Service</label>
+        <select id="service" name="service" required>
+            <option value="Screen Replacement">Screen Replacement</option>
+            <option value="Battery Replacement">Battery Replacement</option>
+            <option value="Software Issues">Software Issues</option>
+            <option value="Water Damage Repair">Water Damage Repair</option>
+            <option value="Camera Repair">Camera Repair</option>
+            <option value="Charging Port Repair">Charging Port Repair</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+</body>
+</html>
